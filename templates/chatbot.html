@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Ovamina · Chatbot</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <style>
+    .timeline{
+      height:360px; /* a bit shorter so input stays visible */
+      overflow-y:auto;
+      background:rgba(255,255,255,.75);
+      border:1px solid rgba(0,0,0,.08);
+      border-radius:18px; padding:12px;
+    }
+    .row{display:flex; align-items:flex-end; gap:8px; margin:8px 0;}
+    .row.you{justify-content:flex-end;}
+    .avatar{width:28px;height:28px;border-radius:50%;flex:0 0 28px;
+      box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);}
+    .avatar.bot{background:linear-gradient(135deg,#e9ecff,#f3f4ff);}
+    .avatar.you{background:linear-gradient(135deg,#6d79ff,#9aa3ff);}
+    .bubble{max-width:75%;padding:10px 14px;border-radius:14px;
+      line-height:1.35;white-space:pre-wrap;word-wrap:break-word;
+      box-shadow:0 1px 0 rgba(0,0,0,.03);}
+    .row.bot .bubble{background:#f6f7fb;color:#222;border:1px solid rgba(0,0,0,.06);}
+    .row.you .bubble{background:#6d79ff;color:#fff;border:1px solid rgba(0,0,0,.05);}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0;}
+    .ctx-badge{
+      display:block;
+      text-align:center;
+      margin:6px auto 14px;
+      font-size:1rem;
+      font-weight:700;  /* bold */
+      font-style:italic; /* italic */
+      color:#222;
+    }
+  </style>
+</head>
+<body class="rainbow-fixed">
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">Ovamina</div>
+      <div>
+        <a href="{{ url_for('info_page') }}">Overview</a>
+        <a href="{{ url_for('questionnaire') }}">Survey</a>
+        <a href="{{ url_for('result_page') }}">Result</a>
+        <a class="active" href="{{ url_for('chatbot') }}">Chatbot</a>
+        <a href="{{ url_for('quiz_page') }}">Quiz</a>
+        {% if logged_in %}<a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a>{% endif %}
+      </div>
+    </nav>
+  </div>
+
+  <!-- Compact layout -->
+  <section class="band topics-splash-strong" style="padding-top:20px; padding-bottom:20px;">
+    <div class="container" style="max-width:720px;">
+      <h1 style="margin:8px 0 4px; text-align:center;">Chatbot</h1>
+      <p class="muted" style="text-align:center; margin:0 0 8px;">
+        Topic chips help you start quickly. Replies adapt to your last result band.
+      </p>
+
+      {% if ctx %}
+      <div class="ctx-badge">
+        Context: last estimate = {{ '%.1f'|format(ctx.probability_pct|default(0.0)) }}% — {{ ctx.result_text }}
+      </div>
+      {% endif %}
+
+      <!-- Chat area card -->
+      <section class="card" style="padding:14px 16px;">
+        <div class="chatwrap">
+          <div id="timeline" class="timeline"></div>
+          <div class="chips" id="chips"></div>
+          <div class="compose" style="display:flex;gap:8px;margin-top:10px;">
+            <input id="msg" class="input" placeholder="Type a message… (e.g., GP, tests, lifestyle, fertility, timing, options)" autocomplete="off">
+            <button id="send" class="btn primary">Send</button>
+          </div>
+        </div>
+        <p class="notice small center" style="margin-top:6px;">For education only.</p>
+      </section>
+    </div>
+  </section>
+
+<script>
+const $ = (id)=>document.getElementById(id);
+
+function addMsg(text, who="bot"){
+  const row=document.createElement("div");
+  row.className="row "+(who==="you"?"you":"bot");
+
+  const avatar=document.createElement("div");
+  avatar.className="avatar "+(who==="you"?"you":"bot");
+
+  const bubble=document.createElement("div");
+  bubble.className="bubble";
+  bubble.textContent=text||"";
+
+  if(who==="you"){
+    row.appendChild(bubble);
+    row.appendChild(avatar);
+  } else {
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+  }
+  $("timeline").appendChild(row);
+  $("timeline").scrollTop=$("timeline").scrollHeight;
+}
+
+function renderChips(items){
+  const box=$("chips"); box.innerHTML="";
+  (items||[]).forEach(it=>{
+    const b=document.createElement("button");
+    b.className="btn"; b.textContent=it.label;
+    b.onclick=()=>send(null,it.id);
+    box.appendChild(b);
+  });
+}
+
+async function send(text,topic){
+  const message=text ?? $("msg").value.trim();
+  if(!message && !topic) return;
+  if(message){ addMsg(message,"you"); $("msg").value=""; }
+  const r=await fetch("{{ url_for('chat') }}", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({message, topic})
+  });
+  const data=await r.json();
+  const bot=(data.messages && data.messages[0] && data.messages[0].text)||"…";
+  addMsg(bot,"bot");
+  renderChips(data.choices||[]);
+}
+
+$("send").onclick=()=>send();
+$("msg").addEventListener("keydown",(e)=>{ if(e.key==="Enter"){ e.preventDefault(); send(); }});
+window.addEventListener("load", ()=>send(""));
+</script>
+</body>
+</html>

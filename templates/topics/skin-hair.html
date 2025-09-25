@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Ovamina · Skin & Hair</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="rainbow-fixed">
+<div class="container">
+  <nav class="nav">
+    <div class="brand">Ovamina</div>
+    <div>
+      <a href="{{ url_for('info_page') }}">Overview</a>
+      <a href="{{ url_for('questionnaire') }}">Survey</a>
+      <a href="{{ url_for('result_page') }}">Result</a>
+      <a href="{{ url_for('chatbot') }}">Chatbot</a>
+      <a href="{{ url_for('quiz_page') }}">Quiz</a>
+      {% if logged_in %}<a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a>{% endif %}
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <h1>Skin and Hair Changes in PCOS</h1>
+    <p class="muted">Why androgen excess affects appearance and self-esteem.</p>
+  </header>
+
+  <main class="article">
+    <section class="card pastel-blue">
+      <h2>Introduction</h2>
+      <p>
+        One of the most visible aspects of PCOS is its effect on skin and hair. D.C. Dutta’s 
+        <em>Textbook of Gynecology</em> (2024) notes that hyperandrogenism excess male-type hormones 
+        like testosterone is a central feature of the syndrome. Its effects are often first noticed 
+        as acne, hirsutism, or scalp hair loss. These changes can be distressing, particularly for 
+        young women, because they affect appearance and self-confidence.
+      </p>
+    </section>
+
+    <section class="card pastel-pink">
+      <h2>Acne</h2>
+      <p>
+        Increased androgen levels stimulate sebaceous glands, leading to oily skin and acne. Unlike 
+        teenage acne, PCOS-related acne often persists into adulthood and may be resistant to standard 
+        treatments. According to Dutta, lower face, jawline, and back are common areas affected. 
+        Effective management requires not just dermatological care but also hormonal treatment.
+      </p>
+    </section>
+
+    <section class="card pastel-mint">
+      <h2>Hirsutism</h2>
+      <p>
+        Hirsutism is the growth of coarse, dark hair in male-pattern areas such as the chin, upper lip, 
+        chest, or abdomen is another consequence of hyperandrogenism. Severity is often measured using 
+        the Ferriman–Gallwey score. Hirsutism is not only a cosmetic concern but also a diagnostic clue 
+        to underlying androgen excess. Dutta points out that it occurs in up to 70% of women with PCOS.
+      </p>
+    </section>
+
+    <section class="card pastel-lav">
+      <h2>Hair Loss</h2>
+      <p>
+        Paradoxically, excess androgens can also cause thinning of scalp hair, known as androgenic alopecia. 
+        This pattern involves gradual recession of hair at the crown and frontal areas. It can be subtle at 
+        first but progress over time, contributing to psychological distress. Management includes 
+        anti-androgen therapy alongside supportive dermatological measures.
+      </p>
+    </section>
+
+    <section class="card pastel-blue">
+      <h2>Psychological Impact</h2>
+      <p>
+        The appearance-related symptoms of PCOS often carry as much weight as reproductive concerns. 
+        Young women may feel embarrassed, anxious, or withdrawn because of visible acne or unwanted hair. 
+        Dutta underlines that doctors must acknowledge these concerns and address them sensitively, 
+        as self-esteem and quality of life are strongly influenced by physical appearance during adolescence 
+        and early adulthood.
+      </p>
+    </section>
+
+    <section class="callout">
+      <p><strong>Source:</strong> D.C. Dutta’s <em>Textbook of Gynecology</em>, 9th edition (Konar, Jaypee, 2024).</p>
+      <p class="small muted">Educational use only. This page provides an academic overview, not medical advice.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

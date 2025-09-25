@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Ovamina · Causes & Diagnosis</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="rainbow-fixed">
+<div class="container">
+  <nav class="nav">
+    <div class="brand">Ovamina</div>
+    <div>
+      <a href="{{ url_for('info_page') }}">Overview</a>
+      <a href="{{ url_for('questionnaire') }}">Survey</a>
+      <a href="{{ url_for('result_page') }}">Result</a>
+      <a href="{{ url_for('chatbot') }}">Chatbot</a>
+      <a href="{{ url_for('quiz_page') }}">Quiz</a>
+      {% if logged_in %}<a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a>{% endif %}
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <h1>Causes and Diagnosis of PCOS</h1>
+    <p class="muted">Exploring the underlying mechanisms and how doctors identify PCOS.</p>
+  </header>
+
+  <main class="article">
+    <section class="card pastel-blue">
+      <h2>Introduction</h2>
+      <p>
+        Polycystic ovarian syndrome (PCOS) is not a single disease but a complex endocrine disorder with multiple contributing factors. 
+        D.C. Dutta’s <em>Textbook of Gynecology</em> (2024) describes it as a condition arising from the interplay of genetic predisposition, 
+        hormonal imbalance, and environmental influences. Diagnosis remains clinical, supported by laboratory and imaging findings, 
+        and is often delayed because of the heterogeneous ways in which PCOS can present. Understanding both the causes and diagnostic 
+        framework is essential for young women who are newly encountering the condition.
+      </p>
+    </section>
+
+    <section class="card pastel-pink">
+      <h2>Underlying Causes</h2>
+      <p>
+        No single cause explains PCOS. Familial clustering and twin studies suggest a genetic contribution, but no specific gene has been 
+        consistently identified. Dutta emphasises that PCOS is polygenic, meaning that multiple genes affecting steroid hormone production, 
+        insulin regulation, and follicular development may each play a role. Women with first-degree relatives affected by PCOS are at a 
+        higher risk, underlining the hereditary nature of the syndrome.
+      </p>
+      <p>
+        Environmental triggers modify this genetic susceptibility. Diets high in refined carbohydrates, weight gain, and sedentary lifestyle 
+        patterns contribute to insulin resistance, which worsens hyperandrogenism. The combination of increased luteinising hormone (LH) 
+        secretion and impaired follicle-stimulating hormone (FSH) response creates a hormonal environment that prevents follicles from maturing. 
+        These processes together explain why women with PCOS develop irregular cycles, acne, and hirsutism.
+      </p>
+    </section>
+
+    <section class="card pastel-mint">
+      <h2>Diagnostic Criteria</h2>
+      <p>
+        Diagnostic frameworks have evolved over time. The Rotterdam criteria, endorsed internationally since 2003 and incorporated into 
+        Dutta’s textbook, require the presence of two out of three features: oligo- or anovulation, clinical or biochemical hyperandrogenism, 
+        and polycystic ovarian morphology on ultrasound. Importantly, other causes of androgen excess such as congenital adrenal hyperplasia 
+        or androgen-secreting tumours must be excluded before making a diagnosis.
+      </p>
+      <p>
+        Clinical hyperandrogenism is usually recognised by hirsutism, acne, or androgen-related hair loss. Biochemical confirmation comes 
+        through elevated serum testosterone or free androgen index. Menstrual irregularity provides the strongest clue in adolescents, 
+        though cycles must be irregular for at least two years post-menarche before PCOS is diagnosed. Ultrasound findings of multiple 
+        small peripheral follicles arranged like a string of pearls can support the diagnosis but should not be the sole determinant.
+      </p>
+    </section>
+
+    <section class="card pastel-lav">
+      <h2>Challenges in Diagnosis</h2>
+      <p>
+        One of the difficulties, as Dutta points out, is that the features of PCOS overlap with normal puberty. Acne and irregular cycles 
+        are common in teenagers, making it easy to either over-diagnose or under-diagnose the syndrome. Misdiagnosis can have long-term 
+        consequences, either by exposing women to unnecessary treatment or by missing opportunities for early lifestyle interventions. 
+        A careful history, thorough physical examination, and targeted laboratory workup are therefore essential.
+      </p>
+      <p>
+        Another challenge is heterogeneity. Some women meet only two criteria and present with minimal symptoms, while others show the 
+        entire spectrum of features. This variability means that PCOS is best understood as a syndrome rather than a uniform disease, 
+        reinforcing why clear guidelines and clinician awareness are important.
+      </p>
+    </section>
+
+    <section class="card pastel-pink">
+      <h2>Modern Perspectives</h2>
+      <p>
+        International consensus statements in 2018 and 2023 have updated the Rotterdam framework. They place greater emphasis on the burden 
+        of symptoms and the need for holistic care, rather than simply ticking diagnostic boxes. For example, quality of life assessments, 
+        metabolic screening, and attention to mental health are recommended at the time of diagnosis. These updates reflect the evolving 
+        understanding of PCOS as not only a reproductive disorder but a systemic condition that affects long-term wellbeing.
+      </p>
+    </section>
+
+    <section class="callout">
+      <p><strong>Source:</strong> D.C. Dutta’s <em>Textbook of Gynecology</em>, 9th edition (Konar, Jaypee, 2024).</p>
+      <p class="small muted">Educational use only. This page provides an academic overview, not medical advice.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

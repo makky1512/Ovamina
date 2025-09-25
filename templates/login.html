@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Ovamina · Access</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="rainbow-fixed">
+  <div class="container">
+    <!-- Top nav -->
+    <nav class="nav">
+      <div class="brand">Ovamina</div>
+      <div>
+        <a href="{{ url_for('info_page') }}">Overview</a>
+        <a class="active" href="{{ url_for('login') }}">Access</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="card center">
+      <h1>Welcome</h1>
+      <p class="muted small">Choose one: sign in if you’ve been here before, or create a new account.</p>
+      <div class="chips" role="tablist" aria-label="Access options">
+        <button id="tab-signin" class="btn primary" role="tab" aria-selected="true" aria-controls="view-signin">I’m back</button>
+        <button id="tab-signup" class="btn" role="tab" aria-selected="false" aria-controls="view-signup">I’m new</button>
+        <button id="tab-reset"  class="btn" role="tab" aria-selected="false" aria-controls="view-reset">Forgot?</button>
+      </div>
+    </header>
+
+    <!-- Views -->
+    <section class="card" id="view-signin" role="tabpanel" aria-labelledby="tab-signin">
+      <h2>Sign in</h2>
+      <div class="row">
+        <div><label>Username</label><input id="l_user" class="input" autocomplete="username"></div>
+        <div><label>Password</label><input id="l_pass" class="input" type="password" autocomplete="current-password"></div>
+      </div>
+      <div class="center" style="margin-top:10px">
+        <button class="btn primary" id="btn-login">Login</button>
+      </div>
+    </section>
+
+    <section class="card" id="view-signup" role="tabpanel" aria-labelledby="tab-signup" hidden>
+      <h2>Create account</h2>
+      <div class="row">
+        <div><label>Username</label><input id="r_user" class="input" autocomplete="username"></div>
+        <div><label>Password</label><input id="r_pass" class="input" type="password" autocomplete="new-password"></div>
+        <div><label>Confirm</label><input id="r_pass2" class="input" type="password" autocomplete="new-password"></div>
+        <div><label>Email <span class="muted small">(optional)</span></label><input id="r_email" class="input" type="email" autocomplete="email"></div>
+      </div>
+      <div class="center" style="margin-top:10px">
+        <button class="btn" id="btn-register">Create account</button>
+      </div>
+    </section>
+
+    <section class="card" id="view-reset" role="tabpanel" aria-labelledby="tab-reset" hidden>
+      <h2>Password help</h2>
+      <div class="row">
+        <div><label>Username</label><input id="f_user" class="input" autocomplete="username"></div>
+        <div class="center"><button class="btn" id="btn-forgot" style="margin-top:28px">Get reset token</button></div>
+      </div>
+      <p class="small muted" id="token-line" style="display:none;margin-top:8px">Token: <code id="token-out"></code></p>
+
+      <h3 style="margin-top:12px">Use token to set a new password</h3>
+      <div class="row">
+        <div><label>Username</label><input id="t_user" class="input"></div>
+        <div><label>Reset token</label><input id="t_token" class="input"></div>
+        <div><label>New password</label><input id="t_new" class="input" type="password"></div>
+      </div>
+      <div class="center" style="margin-top:10px">
+        <button class="btn" id="btn-reset">Set new password</button>
+      </div>
+    </section>
+
+    <p id="msg" class="notice center"></p>
+  </div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+
+  // --- tab logic ---
+  const tabs = [
+    {tab:$('tab-signin'),  view:$('view-signin')},
+    {tab:$('tab-signup'),  view:$('view-signup')},
+    {tab:$('tab-reset'),   view:$('view-reset')}
+  ];
+  function show(which){
+    tabs.forEach(({tab,view})=>{
+      const on = (view.id===which);
+      tab.classList.toggle('primary', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      view.hidden = !on;
+    });
+  }
+  $('tab-signin').onclick=()=>show('view-signin');
+  $('tab-signup').onclick=()=>show('view-signup');
+  $('tab-reset').onclick =()=>show('view-reset');
+
+  // --- helpers ---
+  const v = id => ($(id).value||'').trim();
+  const msg = t => { $('msg').textContent = t || ''; };
+
+  // --- actions ---
+  $('btn-login').onclick = async () => {
+    msg('');
+    const r = await fetch("{{ url_for('auth_login') }}", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({username:v('l_user'), password:v('l_pass')})
+    });
+    const d = await r.json();
+    if (r.ok) location.href = "{{ url_for('questionnaire') }}";
+    else msg(d.message || "Login failed.");
+  };
+
+  $('btn-register').onclick = async () => {
+    msg('');
+    if (v('r_pass') !== v('r_pass2')) return msg("Passwords do not match.");
+    const r = await fetch("{{ url_for('auth_register') }}", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({username:v('r_user'), email:v('r_email'), password:v('r_pass')})
+    });
+    const d = await r.json();
+    msg(d.message || (r.ok ? "Registered." : "Registration error."));
+    if (r.ok) show('view-signin');
+  };
+
+  $('btn-forgot').onclick = async () => {
+    msg('');
+    const r = await fetch("{{ url_for('auth_forgot') }}", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({username:v('f_user')})
+    });
+    const d = await r.json();
+    if (r.ok && d.token){
+      $('token-out').textContent = d.token;
+      $('token-line').style.display = 'block';
+      $('t_user').value = v('f_user');
+      $('t_token').value = d.token;
+      show('view-reset');
+    }
+    msg(d.message || (r.ok ? "Token generated." : "Could not generate token."));
+  };
+
+  $('btn-reset').onclick = async () => {
+    msg('');
+    const r = await fetch("{{ url_for('auth_reset') }}", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({username:v('t_user'), token:v('t_token'), new_password:v('t_new')})
+    });
+    const d = await r.json();
+    msg(d.message || (r.ok ? "Password updated." : "Reset failed."));
+    if (r.ok) show('view-signin');
+  };
+})();
+</script>
+</body>
+</html>

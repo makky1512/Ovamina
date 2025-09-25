@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Ovamina · Survey</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <style>
+    .survey-splash-strong { padding-top:30px; padding-bottom:40px; }
+    .survey-hero { margin-bottom:15px; text-align:center; }
+    .survey-hero h1 { margin:0; font-size:2rem; }
+    .survey-hero p { margin:6px 0 0; }
+    .survey-card { margin-top:0; }
+    .group-title {
+      grid-column:1 / -1;
+      margin:16px 0 8px;
+      font-weight:700;         /* bold */
+      font-style:italic;       /* italic */
+      text-align:center;       /* centered */
+      font-size:1.1rem;
+    }
+  </style>
+</head>
+<body class="rainbow-fixed">
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">Ovamina</div>
+      <div>
+        <a href="{{ url_for('info_page') }}">Overview</a>
+        <a class="active" href="{{ url_for('questionnaire') }}">Survey</a>
+        <a href="{{ url_for('result_page') }}">Result</a>
+        <a href="{{ url_for('chatbot') }}">Chatbot</a>
+        <a href="{{ url_for('quiz_page') }}">Quiz</a>
+        {% if logged_in %}<a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a>{% endif %}
+      </div>
+    </nav>
+  </div>
+
+  <section class="band survey-splash-strong">
+    <div class="container">
+      <div class="survey-hero">
+        <h1>Survey</h1>
+        <p class="muted">Enter numeric measures and toggle the yes or no items. The estimate is for education only and is not a diagnosis.</p>
+      </div>
+
+      <div class="survey-card">
+        <form class="survey-grid" action="{{ url_for('predict') }}" method="post" id="__auto">
+
+          <div class="group-title">Patient Information</div>
+          {% for (label, key, kind) in feature_specs[0:3] %}
+            <div class="field">
+              <label for="{{ label }}">{{ label }}</label>
+              <input id="{{ label }}" type="number" step="any" name="{{ label }}" placeholder="Enter a value" required>
+            </div>
+          {% endfor %}
+
+          <div class="group-title">Menstrual</div>
+          {% for (label, key, kind) in feature_specs[3:4] %}
+            <div class="field">
+              <label for="{{ label }}">{{ label }}</label>
+              <input id="{{ label }}" type="number" step="any" name="{{ label }}" placeholder="Enter a value" required>
+            </div>
+          {% endfor %}
+
+          <div class="group-title">Laboratory Tests</div>
+          {% for (label, key, kind) in feature_specs[4:7] %}
+            <div class="field">
+              <label for="{{ label }}">{{ label }}</label>
+              <input id="{{ label }}" type="number" step="any" name="{{ label }}" placeholder="Enter a value" required>
+            </div>
+          {% endfor %}
+
+          <div class="group-title">Ultrasound</div>
+          {% for (label, key, kind) in feature_specs[7:12] %}
+            <div class="field">
+              <label for="{{ label }}">
+               {{ label }} <span class="muted" style="font-weight:400;">(optional)</span>
+              </label>
+              <input id="{{ label }}"
+                     type="number"
+                     step="any"
+                     name="{{ label }}"
+                     placeholder="Optional">
+          </div>
+          {% endfor %}
+
+
+          <div class="group-title">Clinical Signs & Lifestyle</div>
+          {% for (label, key, kind) in feature_specs[12:] %}
+            <div class="field">
+              <label for="{{ label }}">{{ label }}</label>
+              <div class="toggle">
+                <input id="{{ label }}_0" name="{{ label }}" value="0" type="radio" required>
+                <label for="{{ label }}_0">No</label>
+                <input id="{{ label }}_1" name="{{ label }}" value="1" type="radio">
+                <label for="{{ label }}_1">Yes</label>
+              </div>
+            </div>
+          {% endfor %}
+
+          <div class="survey-actions" style="grid-column:1 / -1;">
+            <button class="btn survey-secondary" type="reset">Clear</button>
+            <button class="btn survey-primary" type="submit">Predict risk</button>
+          </div>
+
+          <p class="survey-note small" style="grid-column:1 / -1;">
+            Probabilities are estimates for learning only; not a diagnosis.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

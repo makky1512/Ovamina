@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Ovamina · Result</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+  <style>
+    .result-wrap{max-width:980px;margin:0 auto;text-align:center}
+    .hero{margin:8px 0 18px}
+    .result-sub{color:var(--muted);max-width:760px;margin:10px auto 0}
+
+    /* ---------- Donut (accessible ring) ---------- */
+    .donut{
+      --size: 240px;              /* ring size */
+      --thick: 22px;              /* ring thickness */
+      --track: rgba(255,255,255,.55);      /* background arc */
+      --tick: rgba(0,0,0,.12);             /* tick around the ring */
+      --p: 0;                      /* % (0–100) injected inline */
+      --ring: #6d79ff;             /* default hue (overridden by tier classes) */
+      width: var(--size);
+      height: var(--size);
+      margin: 0 auto 8px;
+      position: relative;
+      border-radius: 50%;
+      background:
+        conic-gradient(var(--ring) calc(var(--p)*1%), var(--track) 0);
+      box-shadow: 0 16px 46px rgba(0,0,0,.12), inset 0 0 0 1px rgba(255,255,255,.35);
+      isolation: isolate;
+    }
+    /* inner hole */
+    .donut::before{
+      content:"";
+      position:absolute; inset: var(--thick);
+      background: rgba(255,255,255,.9);
+      border-radius:50%;
+      box-shadow:
+        inset 0 8px 18px rgba(0,0,0,.06),
+        inset 0 0 0 1px rgba(0,0,0,.05);
+    }
+    /* small tick at current value */
+    .donut::after{
+      content:"";
+      position:absolute;
+      inset: calc(var(--thick) - 2px);
+      border-radius:50%;
+      background:
+        conic-gradient(from -90deg,
+          transparent calc(var(--p)*1% - .6deg),
+          var(--tick) 0 calc(var(--p)*1% + .6deg),
+          transparent 0);
+      pointer-events:none;
+    }
+    .donut .val{
+      position:absolute; inset:0; display:grid; place-items:center; z-index:2;
+      font-weight:800; color:var(--ink); font-size:1.3rem; letter-spacing:.2px;
+    }
+    .donut .val small{display:block; font-weight:600; color:var(--muted); margin-top:2px}
+
+    /* ---------- Tier colours (from result_class) ---------- */
+    .very-low-risk{ --ring: #4fc3f7; }   /* teal/blue */
+    .low-risk{      --ring: #6d79ff; }   /* indigo */
+    .risk{          --ring: #ffab40; }   /* amber */
+    .high-risk{     --ring: #ef5350; }   /* red */
+
+    /* ---------- Legend ---------- */
+    .legend{
+      display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+      margin: 12px 0 0;
+    }
+    .legend .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px; border-radius:999px;
+      background: rgba(255,255,255,.7);
+      border:1px solid rgba(0,0,0,.06);
+      font-size:.85rem;
+    }
+    .dot{
+      width:12px; height:12px; border-radius:50%;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+    }
+    .dot.vl{ background:#4fc3f7;}
+    .dot.lo{ background:#6d79ff;}
+    .dot.rk{ background:#ffab40;}
+    .dot.hi{ background:#ef5350;}
+
+    /* ---------- Buttons row ---------- */
+    .result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+    .method-note{
+      margin: 14px auto 0;
+      max-width: 820px;
+      font-size:.95rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body class="rainbow-fixed">
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">Ovamina</div>
+      <div>
+        <a href="{{ url_for('info_page') }}">Overview</a>
+        <a href="{{ url_for('questionnaire') }}">Survey</a>
+        <a class="active" href="{{ url_for('result_page') }}">Result</a>
+        <a href="{{ url_for('chatbot') }}">Chatbot</a>
+        <a href="{{ url_for('quiz_page') }}">Quiz</a>
+        {% if logged_in %}<a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a>{% endif %}
+      </div>
+    </nav>
+  </div>
+
+  <!-- pastel band background -->
+  <section class="band topics-splash-strong">
+    <div class="container result-wrap">
+      <h1 class="hero">Your estimate</h1>
+
+      <!-- Donut -->
+      <div role="img" aria-label="Estimated probability"
+           class="donut {{ result_class }}"
+           style="--p: {{ pie_value|default(0)|int }};">
+        <div class="val">
+          {{ pie_value|default(0)|int }}%
+          <small>{{ result_text|default('') }}</small>
+        </div>
+      </div>
+
+      <!-- mini legend  -->
+      <div class="legend" aria-hidden="true">
+        <span class="chip"><span class="dot vl"></span> Very low (0–24)</span>
+        <span class="chip"><span class="dot lo"></span> Low (25–49)</span>
+        <span class="chip"><span class="dot rk"></span> Risk (50–74)</span>
+        <span class="chip"><span class="dot hi"></span> High (75–100)</span>
+      </div>
+
+      <p class="method-note">
+        <strong>How this estimate works.</strong>
+        This educational tool summarises your survey inputs to produce a probability score.
+        It complements—not replaces—clinical assessment. If symptoms persist or worry you,
+        seek medical advice. This is not medical advice.
+      </p>
+
+      <div class="result-actions">
+        <a class="btn" href="{{ url_for('questionnaire') }}">Re-take survey</a>
+        <a class="btn primary" href="{{ url_for('chatbot') }}">Open the chatbot</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

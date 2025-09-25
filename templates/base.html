@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{% block title %}Ovamina · PCOS Risk Intelligence{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <!-- Top nav: structure matches styles.css -->
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <a href="{{ url_for('info_page') }}">Ovamina</a>
+      </div>
+      <div>
+        <a href="{{ url_for('info_page') }}" class="{% if request.endpoint == 'info_page' %}active{% endif %}">Overview</a>
+        {% if logged_in %}
+          <a href="{{ url_for('questionnaire') }}" class="{% if request.endpoint == 'questionnaire' %}active{% endif %}">Survey</a>
+          <a href="{{ url_for('result_page') }}" class="{% if request.endpoint == 'result_page' %}active{% endif %}">Result</a>
+          <a href="{{ url_for('chatbot') }}" class="{% if request.endpoint == 'chatbot' %}active{% endif %}">Chatbot</a>
+          <a href="{{ url_for('quiz_page') }}" class="{% if request.endpoint == 'quiz_page' %}active{% endif %}">Quiz</a>
+          <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="{% if request.endpoint == 'login' %}active{% endif %}">Login</a>
+        {% endif %}
+      </div>
+    </nav>
+  </div>
+
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <footer class="notice small" style="margin:28px 0">
+      © 2025 Ovamina — Academic demo for PCOS risk awareness.
+    </footer>
+  </div>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

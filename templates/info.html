@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Ovamina · Overview</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v=7) }}">
+  <style>
+    /* quick, safe tweaks—keeps your existing theme */
+    .logo-hero{font-size:3rem; font-weight:800; font-style:italic; text-align:center; margin:0 0 10px}
+    .bullet-wrap{max-width:900px; margin:0 auto}
+    .bullet-wrap h3{margin:.6rem 0 .2rem}
+    .bullet-wrap ul{margin:.2rem 0 1rem 1.2rem}
+    .bullet-wrap li{margin:.25rem 0}
+    .ref-note{font-size:.9rem; opacity:.9}
+  </style>
+</head>
+<body class="rainbow-fixed">
+
+  <!-- scroll progress -->
+  <div class="progressbar" id="pg"></div>
+
+  <!-- Navigation -->
+  <div class="navwrap">
+    <div class="container">
+      <nav class="nav">
+        <div class="brand">Ovamina</div>
+        <div>
+          <a class="active" href="{{ url_for('info_page') }}">Overview</a>
+          <a href="{{ url_for('questionnaire') }}">Survey</a>
+          <a href="{{ url_for('result_page') }}">Result</a>
+          <a href="{{ url_for('chatbot') }}">Chatbot</a>
+          <a href="{{ url_for('quiz_page') }}">Quiz</a>
+          {% if logged_in %}
+            <a href="{{ url_for('logout') }}">Logout</a>
+          {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+          {% endif %}
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  
+  <section class="band hero hero-tight intro-hero">
+    <div class="container hero-center">
+      <h1 class="logo-hero"><em><strong>Ovamina</strong></em></h1>
+      <p class="intro-text">
+        Ovamina is a student built learning tool about PCOS. You start with a short survey that
+        organises your answers into a simple risk context. From there, you can use the chatbot for
+        concise, UK aligned explanations and try the quiz to check what you’ve learned. The quiz gives
+        a brief rationale after each answer and links everyday issues (sleep, cycles, energy) with
+        longer-term topics like fertility, cardiovascular health and diabetes risk. It’s educational
+        and not a substitute for clinical advice.
+      </p>
+    </div>
+  </section>
+
+  
+  <section class="band topics-splash-strong">
+    <div class="container center">
+      <h2 class="underline reveal">Explore Topics</h2>
+      <p class="muted reveal">Choose a topic to read concise, evidence based guidance.</p>
+
+      <div class="topic-grid reveal">
+        <a class="topic has-label" href="{{ url_for('topic_page', slug='causes-diagnosis') }}">
+          <span class="icon">🧪</span><span class="label">Causes &amp; Diagnosis</span>
+        </a>
+        <a class="topic has-label" href="{{ url_for('topic_page', slug='fertility') }}">
+          <span class="icon">👶</span><span class="label">Fertility</span>
+        </a>
+        <a class="topic has-label" href="{{ url_for('topic_page', slug='periods') }}">
+          <span class="icon">🗓️</span><span class="label">Periods</span>
+        </a>
+        <a class="topic has-label" href="{{ url_for('topic_page', slug='skin-hair') }}">
+          <span class="icon">✨</span><span class="label">Skin &amp; Hair</span>
+        </a>
+        <a class="topic has-label" href="{{ url_for('topic_page', slug='long-term-health') }}">
+          <span class="icon">💙</span><span class="label">Long-term Health</span>
+        </a>
+        <a class="topic has-label" href="{{ url_for('topic_page', slug='management') }}">
+          <span class="icon">🧭</span><span class="label">Management &amp; Treatment</span>
+        </a>
+        <a class="topic has-label" href="{{ url_for('topic_page', slug='sexual-health') }}">
+          <span class="icon">❤️</span><span class="label">Sexual Health</span>
+        </a>
+        <a class="topic has-label" href="{{ url_for('topic_page', slug='weight-stigma') }}">
+          <span class="icon">🤝</span><span class="label">Weight Stigma</span>
+        </a>
+      </div>
+
+      <div class="chips reveal" style="margin-top:18px">
+        <a class="btn primary" href="{{ url_for('questionnaire') }}">Start the survey</a>
+        <a class="btn" href="{{ url_for('chatbot') }}">Open the chatbot</a>
+      </div>
+    </div>
+  </section>
+
+  
+    <section class="band hero hero-tight">
+    <div class="container center">
+      <h1 class="reveal">Let’s learn about PCOS</h1>
+    </div>
+  </section>
+
+  
+  <section class="band band-compact rainbow-sides-strong">
+    <div class="container card bullet-wrap">
+
+      <h3>What it is</h3>
+      <ul>
+        <li>A hormone condition where the body makes too many “male-type” hormones (androgens) <sup>[1]</sup>.</li>
+        <li>This can affect periods, ovulation, and the way ovaries look on ultrasound <sup>[1]</sup>.</li>
+        <li>Diagnosis is of exclusion: doctors rule out other causes of androgen excess first <sup>[1]</sup>.</li>
+      </ul>
+
+      <h3>How common</h3>
+      <ul>
+        <li>Affects about <strong>1 in 10</strong> women of reproductive age worldwide <sup>[2]</sup>.</li>
+      </ul>
+
+      <h3>Why it happens (brief)</h3>
+      <ul>
+        <li>Caused by a mix of genes, lifestyle, and environmental factors <sup>[2]</sup>.</li>
+        <li>Insulin resistance is common and worsens hormone imbalances <sup>[3][4]</sup>.</li>
+      </ul>
+
+      <h3>How it’s diagnosed (Rotterdam, 2003)</h3>
+      <ul>
+        <li>Any <strong>2 of 3</strong>: (1) irregular or missed periods, (2) signs of high androgens, (3) ovaries with many small follicles on ultrasound <sup>[1]</sup>.</li>
+        <li>Ultrasound thresholds should be adjusted for age, especially in adolescents <sup>[1]</sup>.</li>
+      </ul>
+
+      <h3>Typical features</h3>
+      <ul>
+        <li>Irregular or absent periods, acne or oily skin, excess hair growth or scalp hair thinning, weight gain around the stomach <sup>[2][3]</sup>.</li>
+        <li>Ultrasound may show many small follicles, but this alone is not diagnostic <sup>[1]</sup>.</li>
+      </ul>
+
+      <h3>Linked health issues</h3>
+      <ul>
+        <li>Higher risks of insulin resistance, type 2 diabetes, high cholesterol, high blood pressure, and heart disease <sup>[3][4]</sup>.</li>
+        <li>Fertility challenges from irregular ovulation and pregnancy risks like gestational diabetes or pre-eclampsia <sup>[1][2]</sup>.</li>
+        <li>Endometrial hyperplasia and psychological effects such as anxiety or depression <sup>[1][2]</sup>.</li>
+      </ul>
+
+      <h3>First-line management</h3>
+      <ul>
+        <li><strong>Lifestyle</strong>: healthy eating, physical activity, good sleep, and weight management improve cycles and overall health <sup>[3]</sup>.</li>
+        <li><strong>Medications</strong>: birth control pills for cycles, anti-androgens (e.g. spironolactone) for hair and skin, and metformin for insulin resistance <sup>[2]</sup>.</li>
+        <li><strong>Fertility</strong>: letrozole is the first-choice medicine for ovulation induction <sup>[1]</sup>.</li>
+      </ul>
+
+      <h3>When to seek care</h3>
+      <ul>
+        <li>Very irregular cycles (&gt;90 days), severe acne, or excess hair growth <sup>[1][2]</sup>.</li>
+        <li>Difficulty conceiving <sup>[1]</sup>.</li>
+        <li>Signs of insulin resistance (dark skin patches on neck/armpits) or other heart risk factors <sup>[3][4]</sup>.</li>
+      </ul>
+
+      <p class="notice small ref-note">
+        Educational only, not medical advice.
+      </p>
+
+      <h3>References</h3>
+      <ol class="ref-note">
+        <li>Azziz, R. (2006). Diagnosis of Polycystic Ovarian Syndrome: The Rotterdam Criteria Are Premature. <em>The Journal of Clinical Endocrinology &amp; Metabolism</em>, 91(3), pp.781–785.</li>
+        <li>Barber, T.M., Dimitriadis, G.K., Andreou, A. and Franks, S. (2015). Polycystic ovary syndrome: insight into pathogenesis and a common association with insulin resistance. <em>Clinical Medicine</em>, 15(Suppl_6), pp.s72–s76.</li>
+        <li>Cassar, S., Misso, M.L., Hopkins, W.G., Shaw, C.S., Teede, H.J. and Stepto, N.K. (2016). Insulin resistance in polycystic ovary syndrome: a systematic review and meta-analysis of euglycaemic–hyperinsulinaemic clamp studies. <em>Human Reproduction</em>, 31(11), pp.2619–2631.</li>
+        <li>Zhao, H., Zhang, J., Cheng, X., Nie, X. and He, B. (2023). Insulin resistance in polycystic ovary syndrome across various tissues: an updated review of pathogenesis, evaluation, and treatment. <em>Journal of Ovarian Research</em>, 16(1).</li>
+      </ol>
+    </div>
+  </section>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Ovamina · Periods</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="rainbow-fixed">
+<div class="container">
+  <nav class="nav">
+    <div class="brand">Ovamina</div>
+    <div>
+      <a href="{{ url_for('info_page') }}">Overview</a>
+      <a href="{{ url_for('questionnaire') }}">Survey</a>
+      <a href="{{ url_for('result_page') }}">Result</a>
+      <a href="{{ url_for('chatbot') }}">Chatbot</a>
+      <a href="{{ url_for('quiz_page') }}">Quiz</a>
+      {% if logged_in %}<a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a>{% endif %}
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <h1>Periods and Menstrual Irregularity</h1>
+    <p class="muted">Why cycles become unpredictable in PCOS and what this means for health.</p>
+  </header>
+
+  <main class="article">
+    <section class="card pastel-pink">
+      <h2>Introduction</h2>
+      <p>
+        Menstrual irregularity is one of the hallmark features of polycystic ovarian syndrome (PCOS). 
+        D.C. Dutta’s <em>Textbook of Gynecology</em> (2024) highlights that women with PCOS often present with 
+        oligomenorrhoea (infrequent periods) or amenorrhoea (absence of periods). This occurs due to 
+        chronic anovulation, where the ovaries fail to release an egg regularly. The impact is not only 
+        reproductive but also systemic, as disrupted menstrual cycles reflect underlying hormonal imbalance.
+      </p>
+    </section>
+
+    <section class="card pastel-blue">
+      <h2>Why Periods Become Irregular</h2>
+      <p>
+        The endocrine disturbances in PCOS revolve around increased luteinising hormone (LH) secretion, 
+        reduced follicle-stimulating hormone (FSH) efficiency, and insulin resistance. This imbalance 
+        prevents follicles from reaching maturity and ovulating. As a result, the endometrium — the lining 
+        of the womb — does not receive the cyclical hormonal signals it needs. Periods then become delayed, 
+        unpredictable, or absent altogether.
+      </p>
+      <p>
+        According to Dutta, about 85–90% of women with PCOS experience some form of menstrual disturbance. 
+        The severity varies: some women bleed every 35–45 days, while others may go several months without 
+        a period. Importantly, irregular cycles should not be ignored, because they are a visible sign of 
+        underlying ovarian dysfunction.
+      </p>
+    </section>
+
+    <section class="card pastel-mint">
+      <h2>Health Consequences</h2>
+      <p>
+        Missing or infrequent periods are more than an inconvenience. Chronic anovulation exposes the 
+        endometrium to continuous oestrogen without the balancing effect of progesterone. Over time, this 
+        can cause endometrial hyperplasia excessive thickening of the uterine lining and even increase 
+        the risk of endometrial carcinoma. For this reason, cycle regulation is an important aspect of PCOS 
+        management, even in women who are not trying to conceive.
+      </p>
+    </section>
+
+    <section class="card pastel-lav">
+      <h2>Approaches to Regulation</h2>
+      <p>
+        Cycle control is typically achieved using combined oral contraceptives, which suppress excess androgens 
+        and restore predictable withdrawal bleeds. Alternatives include cyclical progestogens or intrauterine 
+        systems releasing levonorgestrel. These methods protect the endometrium while also improving acne and 
+        hirsutism. Lifestyle interventions such as weight loss and exercise may restore spontaneous ovulation 
+        in some women.
+      </p>
+    </section>
+
+    <section class="card pastel-pink">
+      <h2>Adolescents and Diagnosis</h2>
+      <p>
+        Diagnosing PCOS in teenagers is particularly challenging. Many adolescents naturally experience 
+        irregular cycles in the first two years after menarche. Dutta stresses that PCOS should not be 
+        diagnosed until irregularity persists beyond this adjustment period and is accompanied by evidence 
+        of hyperandrogenism. Otherwise, there is a risk of over-diagnosis, which can cause unnecessary anxiety.
+      </p>
+    </section>
+
+    <section class="callout">
+      <p><strong>Source:</strong> D.C. Dutta’s <em>Textbook of Gynecology</em>, 9th edition (Konar, Jaypee, 2024).</p>
+      <p class="small muted">Educational use only. This page provides an academic overview, not medical advice.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Ovamina · Sexual Health</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="rainbow-fixed">
+<div class="container">
+  <nav class="nav">
+    <div class="brand">Ovamina</div>
+    <div>
+      <a href="{{ url_for('info_page') }}">Overview</a>
+      <a href="{{ url_for('questionnaire') }}">Survey</a>
+      <a href="{{ url_for('result_page') }}">Result</a>
+      <a href="{{ url_for('chatbot') }}">Chatbot</a>
+      <a href="{{ url_for('quiz_page') }}">Quiz</a>
+      {% if logged_in %}<a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a>{% endif %}
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <h1>Sexual Health in PCOS</h1>
+    <p class="muted">Desire, comfort, safety, and contraception across the PCOS journey.</p>
+  </header>
+
+  <main class="article">
+    <section class="card pastel-pink">
+      <h2>Introduction</h2>
+      <p>
+        Sexual health is often under discussed in clinical visits yet it matters in everyday life.
+        D.C. Dutta’s Textbook of Gynecology explains that women with PCOS may experience changes in desire, arousal, and comfort due to hormonal factors,
+        mood shifts, and body image concerns. A respectful conversation can identify what the person wants to improve and what support would be useful.
+        The aim is safe, satisfying, and consensual sexual activity that aligns with personal values and life goals.
+      </p>
+    </section>
+
+    <section class="card pastel-blue">
+      <h2>Desire and arousal</h2>
+      <p>
+        Hyperandrogenism can affect libido, though the relationship is not simple. Some women report lower desire due to mood symptoms, fatigue,
+        or distress about acne and hair growth. Others report normal or even increased desire. Combined oral contraceptives can improve confidence by controlling cycles and skin,
+        yet in a few people they may lower libido. Management is personalised. If a pill reduces desire and this change matters to the patient,
+        an alternative method is explored. Communication with partners and paced intimacy can rebuild confidence when anxiety has limited sexual activity.
+      </p>
+    </section>
+
+    <section class="card pastel-mint">
+      <h2>Comfort and pain</h2>
+      <p>
+        Vaginal discomfort can arise from infections, pelvic floor tension, or in rare cases atrophic changes in hypoestrogenic states caused by prolonged amenorrhoea.
+        Dutta recommends assessment for discharge, dyspareunia patterns, and pelvic floor tone. Simple measures such as water based lubricants and gentle pelvic floor relaxation help many women.
+        Persistent pain is investigated and treated, and trauma informed care is used at every step. No one should feel rushed during an examination or pressured into procedures without explanation and consent.
+      </p>
+    </section>
+
+    <section class="card pastel-lav">
+      <h2>Contraception choices</h2>
+      <p>
+        Contraception in PCOS has two roles. It provides pregnancy prevention and it regulates cycles to protect the endometrium.
+        Combined oral contraceptives are popular when there are no contraindications. The levonorgestrel intrauterine system is suitable for those who prefer long acting methods or who cannot take oestrogen.
+        Progestogen only pills, implants, and injections are alternatives. Choice depends on preference, side effect profile, medical history, and plans for future fertility.
+        Counselling includes a clear explanation of what each method does for bleeding patterns and skin so that surprises are reduced and adherence improves.
+      </p>
+    </section>
+
+    <section class="card pastel-blue">
+      <h2>Pregnancy planning and safety</h2>
+      <p>
+        When pregnancy is desired, preconception care matters. Dutta advises a folic acid supplement, review of medicines, and screening for glucose and blood pressure.
+        Irregular cycles mean that ovulation may be sporadic, so early conversation about ovulation induction is reasonable if conception does not occur after several months of regular intercourse.
+        During pregnancy there is a higher risk of gestational diabetes and hypertensive disease, so antenatal care plans include early screening and lifestyle advice.
+        Many women with PCOS have healthy pregnancies and births when supported with timely monitoring and clear guidance.
+      </p>
+    </section>
+
+    <section class="card pastel-mint">
+      <h2>Consent, safety, and respect</h2>
+      <p>
+        Sexual health education includes consent and personal safety. Young women should know that they can set boundaries and that consent can be withdrawn at any point.
+        If coercion or violence is present, care shifts to safety planning and specialist referral. Clinicians use private time with the patient and simple, direct questions to open the conversation.
+        Respectful language and confidentiality are basic standards. Sexual health clinics can provide testing, emergency contraception, and further advice without judgement.
+      </p>
+    </section>
+
+    <section class="callout">
+      <p><strong>Source:</strong> D.C. Dutta’s <em>Textbook of Gynecology</em>, 9th edition (Konar, Jaypee, 2024).</p>
+      <p class="small muted">Educational use only. This page provides an academic overview, not medical advice.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

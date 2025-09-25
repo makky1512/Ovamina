@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Ovamina · Management & Treatment</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="rainbow-fixed">
+<div class="container">
+  <nav class="nav">
+    <div class="brand">Ovamina</div>
+    <div>
+      <a href="{{ url_for('info_page') }}">Overview</a>
+      <a href="{{ url_for('questionnaire') }}">Survey</a>
+      <a href="{{ url_for('result_page') }}">Result</a>
+      <a href="{{ url_for('chatbot') }}">Chatbot</a>
+      <a href="{{ url_for('quiz_page') }}">Quiz</a>
+      {% if logged_in %}<a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a>{% endif %}
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <h1>Management and Treatment of PCOS</h1>
+    <p class="muted">Practical, stepwise care that matches goals across skin, cycles, fertility, and metabolic health.</p>
+  </header>
+
+  <main class="article">
+    <section class="card pastel-blue">
+      <h2>Principles of care</h2>
+      <p>
+        Management of polycystic ovarian syndrome is individual and goal driven. D.C. Dutta’s Textbook of Gynecology
+        explains that treatment plans should reflect the person’s priorities at the time of review. A teenager may want help with acne and irregular periods.
+        A student in her early twenties may be focused on weight gain and mood. Someone planning pregnancy will care most about safe ovulation induction.
+        A woman approaching her thirties may be balancing cycle control with long term metabolic screening. This is why a single recipe cannot work for every person with PCOS.
+        The plan combines lifestyle measures, medicines, and when needed procedures, with regular follow up and education so that decisions remain shared.
+      </p>
+    </section>
+
+    <section class="card pastel-mint">
+      <h2>Lifestyle measures</h2>
+      <p>
+        Lifestyle adjustment is the foundation of care because it improves insulin sensitivity and lowers androgen activity.
+        Dutta highlights three pillars. The first is nutrition that favours whole foods, steady fibre, and a balanced plate with controlled portions of complex carbohydrates,
+        lean protein, and unsaturated fats. The second is movement that is realistic to maintain. Brisk walking, cycling, swimming, or resistance training three to five days a week
+        improves glucose handling and helps ovulatory function return. The third is sleep and stress routines. Regular sleep supports appetite hormones and mood.
+        Stress skills such as paced breathing and brief daily mindfulness can reduce comfort eating and improve adherence to other changes.
+        Even a modest five to ten percent weight reduction can restart cycles in many women who live with high body mass.
+      </p>
+    </section>
+
+    <section class="card pastel-pink">
+      <h2>Cycle regulation and skin</h2>
+      <p>
+        When pregnancy is not a current goal, cycle regulation protects the endometrium and improves symptoms of androgen excess.
+        Combined oral contraceptives are commonly chosen because they suppress ovarian androgen production and provide predictable withdrawal bleeds.
+        Preparations with antiandrogenic progestins can be helpful for acne. If combined pills are not suitable, a levonorgestrel intrauterine system
+        protects the lining and reduces bleeding. Cyclical oral progestogens every one to three months are another option for those who prefer non hormonal contraception.
+        For hirsutism and persistent acne after contraception has been started, dermatology routines are paired with antiandrogen therapy such as spironolactone under medical review.
+        Topical retinoids, benzoyl peroxide, and appropriate non comedogenic skincare are encouraged. Any medicine with potential effect on pregnancy is prescribed with reliable contraception and planned review.
+      </p>
+    </section>
+
+    <section class="card pastel-lav">
+      <h2>Metabolic health</h2>
+      <p>
+        Insulin resistance sits at the centre of the PCOS picture for many women. Metformin is often used when lifestyle measures alone do not improve cycles or when glucose markers are elevated.
+        It increases insulin sensitivity and can lead to modest weight reduction. It is not a cosmetic drug and works best as part of a package that includes nutrition and movement.
+        Blood pressure, fasting glucose or HbA1c, and a lipid profile are checked at baseline and at intervals based on risk. Screening is not a one time event.
+        Dutta reminds us that metabolic risk accumulates across years and that preventive care is more effective than late reaction.
+        Counselling on smoking cessation and alcohol limits is part of routine care because both factors worsen cardiovascular risk.
+      </p>
+    </section>
+
+    <section class="card pastel-blue">
+      <h2>Fertility focused treatment</h2>
+      <p>
+        When pregnancy is desired the focus shifts to safe ovulation induction. Letrozole is now first line for anovulatory infertility in PCOS because it gives higher live birth rates than clomiphene in many trials.
+        Doses are titrated by the clinician with ultrasound and hormone monitoring where indicated. If ovulation does not occur with letrozole, clomiphene or a combination with metformin is considered.
+        Gonadotropins are effective but require close monitoring due to the risk of multiple pregnancy and ovarian hyperstimulation. Couples are counselled clearly about intercourse timing and the risks and benefits of each option.
+        If tubes are blocked or if severe male factor infertility is present, assisted reproduction techniques are discussed. Laparoscopic ovarian drilling has limited indications today but can be considered in select resistant cases.
+        Throughout this pathway the emotional impact is acknowledged and the pace of escalation is set with the couple’s consent.
+      </p>
+    </section>
+
+    <section class="card pastel-mint">
+      <h2>Mental health and stigma</h2>
+      <p>
+        Anxiety, low mood, and body image distress are common in PCOS. The symptoms can be visible to others which increases self consciousness.
+        Dutta emphasises supportive counselling, peer groups, and the use of trauma informed language during consultations. Patients are not shamed for weight, skin, hair, or fertility difficulty.
+        Sleep problems and binge eating are screened for routinely because both conditions worsen metabolic outcomes and quality of life.
+        If depression or anxiety is identified, referral for talking therapies is encouraged and medication is considered when indicated.
+        These steps do not sit outside PCOS care. They are part of comprehensive management.
+      </p>
+    </section>
+
+    <section class="card pastel-pink">
+      <h2>Follow up and shared planning</h2>
+      <p>
+        PCOS care is a long journey rather than a one time event. A review schedule is agreed at the outset so that progress can be seen and plans updated.
+        Young women benefit from simple written goals such as cycle tracking, two movement sessions each week, and a food pattern that can be sustained in student life.
+        Clear timelines reduce uncertainty. Each review checks blood pressure, weight trend if the patient wishes to track it, and any new symptoms such as intermenstrual bleeding or chest pain.
+        Medicines are deprescribed when they are no longer helpful. Fertility plans are revisited with honesty so that couples can decide when to start ovulation induction or referral to a specialist centre.
+      </p>
+    </section>
+
+    <section class="callout">
+      <p><strong>Source:</strong> D.C. Dutta’s <em>Textbook of Gynecology</em>, 9th edition (Konar, Jaypee, 2024).</p>
+      <p class="small muted">Educational use only. This page is an academic summary and not medical advice.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

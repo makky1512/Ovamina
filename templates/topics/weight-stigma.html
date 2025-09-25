@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Ovamina · Weight Stigma</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="rainbow-fixed">
+<div class="container">
+  <nav class="nav">
+    <div class="brand">Ovamina</div>
+    <div>
+      <a href="{{ url_for('info_page') }}">Overview</a>
+      <a href="{{ url_for('questionnaire') }}">Survey</a>
+      <a href="{{ url_for('result_page') }}">Result</a>
+      <a href="{{ url_for('chatbot') }}">Chatbot</a>
+      <a href="{{ url_for('quiz_page') }}">Quiz</a>
+      {% if logged_in %}<a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a>{% endif %}
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <h1>Weight, Stigma, and Compassionate Care</h1>
+    <p class="muted">Supporting change without shame and understanding metabolic drivers in PCOS.</p>
+  </header>
+
+  <main class="article">
+    <section class="card pastel-mint">
+      <h2>Why stigma matters</h2>
+      <p>
+        Weight stigma harms health. D.C. Dutta’s Textbook of Gynecology discusses the role of insulin resistance and androgen excess in PCOS,
+        which can promote weight gain and make weight loss difficult. When a person is blamed for a symptom that has biological drivers,
+        they may avoid care and feel hopeless. Shame does not produce sustainable change. A respectful approach acknowledges biology,
+        focuses on behaviours that improve health, and protects mental wellbeing. This is especially important for young women who are still forming an identity around body image and self worth.
+      </p>
+    </section>
+
+    <section class="card pastel-blue">
+      <h2>Metabolic realities</h2>
+      <p>
+        PCOS does not arise from willpower failure. Insulin resistance increases hunger signals, promotes fat storage, and reduces energy levels.
+        Sleep disruption and stress can worsen appetite regulation. Medicines like metformin help the physiology, but they work best when the person receives practical support.
+        Education explains why very restrictive diets usually backfire. Regular meals with protein and fibre steady glucose and prevent rebound hunger.
+        Movement improves insulin sensitivity even before weight changes, which means benefits start early and build with habit. These realities should be explained in plain language during clinic visits.
+      </p>
+    </section>
+
+    <section class="card pastel-pink">
+      <h2>Language that helps</h2>
+      <p>
+        Words have weight. Clinicians and families are encouraged to use neutral descriptions rather than moral labels.
+        Instead of saying that a person must be disciplined, say that the body is dealing with insulin resistance and that a plan can lower it.
+        Replace targets that feel punishing with actions that feel possible, such as a daily ten minute walk and a fruit and yoghurt breakfast.
+        Small changes compound across months. The aim is better health, regular cycles, and confidence in daily life, not a single number on a scale.
+        If the person wishes to track weight, that choice is respected, but it is never forced or used to shame.
+      </p>
+    </section>
+
+    <section class="card pastel-lav">
+      <h2>Care in schools and universities</h2>
+      <p>
+        Students with PCOS often eat in hostels or cafeterias and may have limited control over menus. A supportive environment offers simple swaps,
+        such as whole grains instead of refined flour and extra vegetables at lunch. Campus gyms can be intimidating, so beginner friendly classes and walking groups help more people take part.
+        Health services at colleges should be aware of PCOS and provide confidential advice without judgement. When young women feel safe to ask questions,
+        they are more likely to seek early diagnosis and to follow up regularly.
+      </p>
+    </section>
+
+    <section class="card pastel-mint">
+      <h2>When to escalate support</h2>
+      <p>
+        If binge eating or purging is present, or if there is severe body image distress, early referral to eating disorder services is needed.
+        Therapy that targets thoughts, emotions, and habits can transform outcomes. Pharmacological aid for weight management may be considered according to national guidance and medical history.
+        Decisions are made together and monitored over time. The plan is always more than a prescription. It includes sleep routines, stress skills, and a social network that supports healthy behaviour.
+      </p>
+    </section>
+
+    <section class="callout">
+      <p><strong>Source:</strong> D.C. Dutta’s <em>Textbook of Gynecology</em>, 9th edition (Konar, Jaypee, 2024).</p>
+      <p class="small muted">Educational use only. This page provides an academic overview, not medical advice.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

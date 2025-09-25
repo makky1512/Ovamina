@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Ovamina · Quiz</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <style>
+    /* --------- Quiz add-on styles (keeps your pastel look) --------- */
+    .quiz-hero h1{font-size:2.2rem;margin:0}
+    .quiz-hero p{margin:8px 0 0}
+    .setup{display:grid;gap:14px;max-width:860px;margin:12px auto 0}
+    .setup .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .chip{display:inline-block;padding:10px 14px;border-radius:999px;background:#fff;
+      border:1px solid rgba(0,0,0,.08);cursor:pointer;user-select:none}
+    .chip input{display:none}
+    .chip.active{background:#eef1ff;border-color:#dfe4ff}
+    .chip.small{padding:6px 10px}
+
+    .qwrap{max-width:880px;margin:0 auto}
+    .hud{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+    .badge{display:inline-block;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:6px 10px;color:#5c6074}
+    .qprog{height:8px;background:#eef1ff;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 1px #e7eaff}
+    .qbar{height:100%;width:0;background:linear-gradient(90deg,#5f7ff0,#a0b2ff)}
+    .qtext{font-size:1.25rem;font-weight:700;text-align:center;margin:8px auto 12px;max-width:820px}
+
+    .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:860px;margin:0 auto}
+    .choice{position:relative;border-radius:14px;border:1px solid rgba(0,0,0,.08);background:#fff;padding:14px 16px;text-align:center;
+      cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.06);transition:transform .12s ease, box-shadow .12s ease}
+    .choice:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+    .choice.disabled{pointer-events:none;opacity:.75}
+    .choice.correct{outline:2px solid #56d37a;background:#f1fff5}
+    .choice.wrong{outline:2px solid #ff8fa3;background:#fff1f3}
+    .alpha{position:absolute;left:10px;top:10px;font-weight:700;color:#5c6074}
+
+    .explain{max-width:860px;margin:14px auto 0;border:1px solid rgba(0,0,0,.06);background:#fff;border-radius:12px;padding:12px;display:none}
+    .actions{display:flex;gap:10px;justify-content:center;margin-top:12px}
+
+    .finish{max-width:880px;margin:0 auto;text-align:center}
+    .scorebig{font-size:2rem;font-weight:800;margin:8px 0}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:860px;margin:12px auto 0}
+    .linkpill{display:block;text-decoration:none;color:inherit;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid rgba(0,0,0,.06)}
+    .ghost{opacity:.85}
+
+    /* compact band padding so there’s no big blank space below */
+    .band.band-compact { padding: clamp(28px,5vw,56px) 0 44px; }
+  </style>
+</head>
+<body class="rainbow-fixed">
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">Ovamina</div>
+      <div>
+        <a href="{{ url_for('info_page') }}">Overview</a>
+        <a href="{{ url_for('questionnaire') }}">Survey</a>
+        <a href="{{ url_for('result_page') }}">Result</a>
+        <a href="{{ url_for('chatbot') }}">Chatbot</a>
+        <a class="active" href="{{ url_for('quiz_page') }}">Quiz</a>
+        {% if logged_in %}<a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a>{% endif %}
+      </div>
+    </nav>
+  </div>
+
+  <!-- Wrap ALL quiz content in a pastel band so background fills the page -->
+  <section class="band topics-splash-strong band-compact" id="quizBand">
+    <div class="container">
+
+      <!-- HERO -->
+      <section class="card center quiz-hero">
+        <h1>Knowledge Quiz</h1>
+        <p class="muted">Short, educational questions about PCOS. Learn myths, less-visible symptoms, and long-term health. After each answer you’ll see a brief explanation. Educational only.</p>
+      </section>
+
+      <!-- SETUP (focus + length) -->
+      <section id="setup" class="card center">
+        <h2>Choose your focus</h2>
+        <div class="setup">
+          <div class="row" id="focusRow" aria-label="Focus"></div>
+
+          <p class="notice small ghost" style="margin-top:4px;">Each focus contains up to 10 curated questions.</p>
+
+          <div class="row" aria-label="Number of questions">
+            <label class="chip small"><input type="radio" name="len" value="5" checked> 5 Q</label>
+            <label class="chip small"><input type="radio" name="len" value="8"> 8 Q</label>
+            <label class="chip small"><input type="radio" name="len" value="10"> 10 Q</label>
+          </div>
+
+          <div class="actions">
+            <button id="start" class="btn primary">Start quiz</button>
+          </div>
+          <p class="notice small ghost">“Mixed” rotates myths, diagnosis, lifestyle, fertility, and general knowledge.</p>
+        </div>
+      </section>
+
+      <!-- QUIZ -->
+      <section id="quiz" class="card" style="display:none">
+        <div class="qwrap">
+          <div class="hud">
+            <div class="badge" id="meta">Ready</div>
+            <div class="badge" id="cnt">Q 0/0</div>
+            <div class="badge" id="sc">Score 0</div>
+          </div>
+          <div class="qprog"><div id="qbar" class="qbar"></div></div>
+          <div id="qtext" class="qtext"></div>
+          <div id="choices" class="choices"></div>
+          <div id="explain" class="explain"></div>
+          <div class="actions">
+            <button id="next" class="btn" style="display:none">Next</button>
+            <button id="finish" class="btn" style="display:none">Finish now</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="result" class="card center" style="display:none">
+        <div class="finish">
+          <h2>Great effort!</h2>
+          <div class="scorebig" id="finalScore">Score 0/0</div>
+          <p id="mastery" class="muted"></p>
+
+          <div class="grid2">
+            <a class="linkpill" href="{{ url_for('topic_page', slug='causes-diagnosis') }}">Causes & Diagnosis</a>
+            <a class="linkpill" href="{{ url_for('topic_page', slug='periods') }}">Periods</a>
+            <a class="linkpill" href="{{ url_for('topic_page', slug='fertility') }}">Fertility</a>
+            <a class="linkpill" href="{{ url_for('topic_page', slug='long-term-health') }}">Long-term Health</a>
+            <a class="linkpill" href="{{ url_for('topic_page', slug='skin-hair') }}">Skin & Hair</a>
+            <a class="linkpill" href="{{ url_for('topic_page', slug='management') }}">Management & Treatment</a>
+          </div>
+
+          <div class="actions" style="margin-top:14px">
+            <a class="btn" href="{{ url_for('chatbot') }}">Ask the chatbot</a>
+            <a class="btn primary" href="{{ url_for('quiz_page') }}">Try again</a>
+          </div>
+
+          <details style="margin-top:14px">
+            <summary>See question explanations</summary>
+            <div id="review" class="stack" style="text-align:left;margin-top:8px"></div>
+          </details>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+<script>
+(() => {
+  // ---------- helpers ----------
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => Array.from(document.querySelectorAll(sel));
+  const el = (tag, cls, text) => { const n=document.createElement(tag); if(cls) n.className=cls; if(text) n.textContent=text; return n; };
+
+  // focus chips -> backend topics
+  const FOCI = [
+    {id:"mixed",      label:"Mixed (recommended)"},
+    {id:"myth",       label:"Myths"},
+    {id:"diagnosis",  label:"Diagnosis"},
+    {id:"lifestyle",  label:"Lifestyle"},
+    {id:"fertility",  label:"Fertility"},
+    {id:"general",    label:"Invisible symptoms & general"}
+  ];
+
+  // render focus chips (single-select)
+  const focusRow = $("#focusRow");
+  let focus = "mixed";
+  FOCI.forEach(f => {
+    const lab = el("label","chip"); lab.innerHTML = `<input type="radio" name="focus" value="${f.id}"> ${f.label}`;
+    if (f.id === "mixed") { lab.classList.add("active"); lab.querySelector("input").checked = true; }
+    lab.addEventListener("click", () => {
+      $$("#focusRow .chip").forEach(c => c.classList.remove("active"));
+      lab.classList.add("active"); focus = f.id;
+    });
+    focusRow.appendChild(lab);
+  });
+
+  // quiz state (client mirrors server; server is authoritative)
+  let sid=null, asked=0, total=0, score=0, current=null, locked=false, history=[];
+
+  function setHUD(qjson){
+    $("#cnt").textContent = `Q ${asked}/${total}`;
+    $("#sc").textContent  = `Score ${score}`;
+    const tags = (qjson && qjson.tags || []).join(" · ");
+    const diff = (qjson && (qjson.difficulty || "easy"));
+    $("#meta").textContent = tags ? `${diff} · ${tags}` : diff;
+    const p = Math.max(0, Math.min(100, Math.round(100*asked/Math.max(1,total))));
+    $("#qbar").style.width = p+"%";
+  }
+
+  function showQuestion(pack){
+    const q = pack.question;
+    current = q; asked++;
+    $("#qtext").textContent = q.text || "…";
+    $("#explain").style.display="none"; $("#explain").textContent="";
+    $("#choices").innerHTML = "";
+    const letters = ["A","B","C","D"];
+    (q.choices||[]).forEach((c,i)=>{
+      const div = el("button","choice"); div.innerHTML = `<span class="alpha">${letters[i]}</span>${c}`;
+      div.addEventListener("click", () => answer(i, div));
+      $("#choices").appendChild(div);
+    });
+    $("#next").style.display="none";
+    $("#finish").style.display = asked>=total ? "inline-block" : "none";
+    setHUD(q);
+    locked=false;
+
+    // keep the content in view; prevents “blank bottom” feel
+    $("#quizBand").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  async function start(){
+    total = parseInt(($$('input[name="len"]:checked')[0] || {value:"8"}).value,10) || 8;
+    const res = await fetch("{{ url_for('quiz_ai_start') }}",{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({topic:focus, max_q:total})
+    });
+    const d = await res.json();
+    if(!res.ok){ alert(d.error||"Start failed"); return; }
+    sid = d.session_id; asked = 0; score = 0; history = [];
+    $("#setup").style.display="none"; $("#quiz").style.display="block"; $("#result").style.display="none";
+    showQuestion(d);
+  }
+
+  async function answer(choiceIndex, btnEl){
+    if(locked || !sid || !current) return;
+    locked = true;
+    $$("#choices .choice").forEach(b=>b.classList.add("disabled"));
+    const res = await fetch("{{ url_for('quiz_ai_answer') }}",{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({session_id:sid, question:current, choice_index:choiceIndex})
+    });
+    const d = await res.json();
+    if(!res.ok){ alert(d.error||"Answer failed"); return; }
+
+    // Mirror server state for score
+    score = typeof d.score === "number" ? d.score : score;
+
+    if (d.correct) {
+      btnEl.classList.add("correct");
+    } else {
+      btnEl.classList.add("wrong");
+      if (typeof d.correct_index === "number") {
+        const rightBtn = $$("#choices .choice")[d.correct_index];
+        if (rightBtn) rightBtn.classList.add("correct");
+      } else {
+        const idx = (current.choices||[]).findIndex((c)=> d.explanation && d.explanation.includes(`) ${c}.`));
+        if (idx >= 0) {
+          const rightBtn = $$("#choices .choice")[idx];
+          if (rightBtn) rightBtn.classList.add("correct");
+        }
+      }
+    }
+
+    if (d.explanation && d.explanation.trim().length > 0) {
+      $("#explain").style.display="block";
+      $("#explain").textContent = d.explanation.trim();
+    } else {
+      $("#explain").style.display="none";
+      $("#explain").textContent = "";
+    }
+
+    history.push({
+      q: current.text, choices: current.choices, user: choiceIndex,
+      correct: !!d.correct, explanation: d.explanation || ""
+    });
+
+    setHUD(current);
+    if (d.finished) {
+      $("#next").style.display="none";
+      $("#finish").style.display="inline-block";
+    } else {
+      $("#next").style.display="inline-block";
+      $("#finish").style.display="none";
+      if (d.next && d.next.question) {
+        $("#next").onclick = () => showQuestion(d.next);
+      } else {
+        $("#next").onclick = null;
+      }
+    }
+  }
+
+  async function finish(){
+    if(!sid) return;
+    const res = await fetch("{{ url_for('quiz_ai_finish') }}", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({session_id:sid})
+    });
+    const d = await res.json();
+    $("#quiz").style.display="none"; $("#setup").style.display="none"; $("#result").style.display="block";
+    $("#finalScore").textContent = `Score ${d.score}/${d.total} (${d.percent}%)`;
+    $("#mastery").textContent   = d.mastery_hint || "";
+    const box = $("#review"); box.innerHTML = "";
+    history.forEach((h,idx)=>{
+      const wrap = el("div","linkpill");
+      wrap.innerHTML = `<strong>Q${idx+1}.</strong> ${h.q}<br>
+        <span class="small ${h.correct?'':'muted'}">${h.correct?'Correct':'Incorrect'}</span><br>
+        <span class="small">${h.explanation}</span>`;
+      box.appendChild(wrap);
+    });
+    sid=null;
+
+    $("#quizBand").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  document.addEventListener("keydown",(e)=>{
+    const map = {a:0,b:1,c:2,d:3};
+    const k = e.key.toLowerCase();
+    if(map[k]!=null){
+      const btn = $$("#choices .choice")[map[k]];
+      if(btn){ btn.click(); }
+    }
+  });
+
+  $("#start").addEventListener("click", start);
+  $("#finish").addEventListener("click", finish);
+})();
+</script>
+</body>
+</html>

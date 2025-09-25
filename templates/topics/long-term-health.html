@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Ovamina · Long-term Health</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="rainbow-fixed">
+<div class="container">
+  <nav class="nav">
+    <div class="brand">Ovamina</div>
+    <div>
+      <a href="{{ url_for('info_page') }}">Overview</a>
+      <a href="{{ url_for('questionnaire') }}">Survey</a>
+      <a href="{{ url_for('result_page') }}">Result</a>
+      <a href="{{ url_for('chatbot') }}">Chatbot</a>
+      <a href="{{ url_for('quiz_page') }}">Quiz</a>
+      {% if logged_in %}<a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a>{% endif %}
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <h1>Long-term Health Risks in PCOS</h1>
+    <p class="muted">Understanding metabolic, cardiovascular, and cancer-related risks.</p>
+  </header>
+
+  <main class="article">
+    <section class="card pastel-mint">
+      <h2>Introduction</h2>
+      <p>
+        PCOS is not just a reproductive disorder, its health implications extend throughout a woman’s 
+        life. D.C. Dutta’s <em>Textbook of Gynecology</em> (2024) stresses that PCOS increases the risk 
+        of metabolic syndrome, type 2 diabetes mellitus, cardiovascular disease, and endometrial carcinoma. 
+        These risks persist into menopause, underscoring the need for lifelong vigilance and management.
+      </p>
+    </section>
+
+    <section class="card pastel-blue">
+      <h2>Metabolic Risks</h2>
+      <p>
+        Insulin resistance is central to PCOS and contributes to higher rates of impaired glucose tolerance 
+        and type 2 diabetes. Dutta notes that up to 40% of women with PCOS may develop diabetes by midlife. 
+        Dyslipidaemia, with elevated triglycerides and reduced HDL cholesterol, further compounds the risk. 
+        These metabolic disturbances often develop silently, which is why early screening is essential.
+      </p>
+    </section>
+
+    <section class="card pastel-pink">
+      <h2>Cardiovascular Risks</h2>
+      <p>
+        Women with PCOS face higher lifetime risk of hypertension, ischaemic heart disease, and stroke. 
+        Obesity, insulin resistance, and chronic inflammation all contribute to vascular dysfunction. 
+        Dutta emphasises that while absolute event rates remain lower in younger women, the relative risk 
+        compared to unaffected peers is significantly increased.
+      </p>
+    </section>
+
+    <section class="card pastel-lav">
+      <h2>Endometrial Hyperplasia and Cancer</h2>
+      <p>
+        Prolonged anovulation means the endometrium is exposed to unopposed oestrogen. Over years, this 
+        can lead to endometrial hyperplasia and, in some cases, carcinoma. Preventive measures such as 
+        cyclical progestogens or combined contraceptives are therefore recommended, even for women not 
+        seeking pregnancy. This aspect of care is sometimes overlooked but critical for long-term safety.
+      </p>
+    </section>
+
+    <section class="card pastel-mint">
+      <h2>Psychological Health</h2>
+      <p>
+        Depression, anxiety, and eating disorders are more prevalent among women with PCOS. Dutta attributes 
+        this not only to hormonal influences but also to the psychological burden of visible symptoms and 
+        fertility difficulties. Attention to mental health should be an integral part of PCOS management.
+      </p>
+    </section>
+
+    <section class="callout">
+      <p><strong>Source:</strong> D.C. Dutta’s <em>Textbook of Gynecology</em>, 9th edition (Konar, Jaypee, 2024).</p>
+      <p class="small muted">Educational use only. This page provides an academic overview, not medical advice.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

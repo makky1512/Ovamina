@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Ovamina · Fertility</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="rainbow-fixed">
+<div class="container">
+  <nav class="nav">
+    <div class="brand">Ovamina</div>
+    <div>
+      <a href="{{ url_for('info_page') }}">Overview</a>
+      <a href="{{ url_for('questionnaire') }}">Survey</a>
+      <a href="{{ url_for('result_page') }}">Result</a>
+      <a href="{{ url_for('chatbot') }}">Chatbot</a>
+      <a href="{{ url_for('quiz_page') }}">Quiz</a>
+      {% if logged_in %}<a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a>{% endif %}
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <h1>Fertility and Polycystic Ovarian Syndrome</h1>
+    <p class="muted">Understanding ovulation, conception, and reproductive outcomes in women with PCOS.</p>
+  </header>
+
+  <main class="article">
+    <section class="card pastel-blue">
+      <h2>Introduction</h2>
+      <p>
+        Fertility is one of the most sensitive and often distressing concerns for women diagnosed with polycystic ovarian syndrome (PCOS). 
+        According to <em>D.C. Dutta’s Textbook of Gynecology</em> (9th edition, 2024), the reproductive disturbances in PCOS arise primarily from 
+        chronic anovulation, hormonal imbalance, and irregular follicular development. These disturbances interfere with the natural cycle 
+        of ovulation and conception, making fertility an area that requires careful medical understanding, timely intervention, and supportive care. 
+        For many young women, the diagnosis of PCOS is first made when they attempt to conceive, highlighting the centrality of fertility in the 
+        clinical presentation of this syndrome.
+      </p>
+    </section>
+
+    <section class="card pastel-pink">
+      <h2>Why Fertility is Affected</h2>
+      <p>
+        Dutta emphasises that the hallmark of PCOS is chronic anovulation, meaning that the ovary does not regularly release a mature egg. 
+        Even when ovulation does occur, it may be inconsistent or delayed, reducing the chances of conception within any given menstrual cycle. 
+        The presence of excess androgens (hyperandrogenism) contributes to impaired follicular maturation, with many small follicles arresting 
+        in development rather than progressing to a dominant follicle. This leads to the characteristic "string of pearls" appearance on ultrasound. 
+        Although these follicles contain eggs, they fail to mature and be released, explaining why infertility is such a common concern in PCOS.
+      </p>
+      <p>
+        Hormonal dysregulation plays a central role. Increased luteinising hormone (LH) secretion, relative to follicle-stimulating hormone (FSH), 
+        disrupts normal folliculogenesis. Insulin resistance, which is commonly observed in women with PCOS, further aggravates this imbalance by 
+        stimulating ovarian androgen production. These interrelated mechanisms mean that the ovary is functionally capable of producing eggs, 
+        but the hormonal environment prevents their timely release.
+      </p>
+    </section>
+
+    <section class="card pastel-mint">
+      <h2>Consequences for Conception</h2>
+      <p>
+        The irregularity of ovulation leads to irregular or absent menstruation, which complicates the prediction of fertile windows. 
+        For couples attempting conception, this uncertainty can be distressing. Dutta notes that approximately 70 to 80 percent of women 
+        with PCOS experience some degree of subfertility, though spontaneous conception is still possible in many cases, particularly 
+        with lifestyle changes and weight reduction. The underlying message is that infertility in PCOS is not absolute; rather, it is a 
+        reflection of impaired ovulatory function that can often be improved with treatment.
+      </p>
+      <p>
+        Another important factor is the endometrium. Prolonged anovulation leads to continuous estrogen stimulation without progesterone opposition, 
+        which can result in endometrial hyperplasia. This creates an environment that is less receptive to implantation, further lowering the 
+        likelihood of pregnancy even if fertilisation occurs.
+      </p>
+    </section>
+
+    <section class="card pastel-lav">
+      <h2>Approaches to Management</h2>
+      <p>
+        Management of infertility in PCOS is stepwise. First and foremost, lifestyle modification is emphasised. Dutta highlights weight reduction 
+        as a key intervention, since even a 5 to 10 percent decrease in body weight can restore ovulation in many women. Regular exercise and 
+        dietary adjustments improve insulin sensitivity, which in turn corrects the hormonal imbalance that impedes follicular development.
+      </p>
+      <p>
+        If lifestyle measures are insufficient, pharmacological induction of ovulation is the next step. Historically, clomiphene citrate was used, 
+        but international consensus guidelines now recommend letrozole as the first-line agent due to higher live birth rates. Metformin, an 
+        insulin-sensitising drug, is sometimes used as an adjunct, particularly in women with pronounced insulin resistance. In resistant cases, 
+        gonadotropin injections may be employed, though these carry a higher risk of ovarian hyperstimulation syndrome and multiple pregnancies, 
+        necessitating close monitoring.
+      </p>
+      <p>
+        Surgical options exist as well. Laparoscopic ovarian drilling, although less commonly performed today, can restore ovulatory cycles in some 
+        women by reducing androgen-producing tissue. However, its use has declined due to advances in medical management and the potential for 
+        adhesion formation.
+      </p>
+    </section>
+
+    <section class="card pastel-pink">
+      <h2>Emotional and Social Aspects</h2>
+      <p>
+        The impact of fertility issues is not limited to physiology. Dutta underscores the emotional and psychological burden that infertility 
+        can impose. Anxiety, depression, and lowered self-esteem are commonly reported by women who struggle to conceive. In many cultures, 
+        fertility carries social significance, which can amplify distress. It is therefore essential that counselling and psychological support 
+        be integrated into the management of infertility in PCOS. For young women navigating these challenges, reassurance that effective 
+        treatments exist can make a significant difference in coping.
+      </p>
+    </section>
+
+    <section class="card pastel-blue">
+      <h2>Long-Term Outcomes</h2>
+      <p>
+        Fertility prospects for women with PCOS are generally favourable when timely interventions are undertaken. With appropriate lifestyle 
+        adjustments and medical support, most women are able to achieve conception, either spontaneously or with assistance. Advances in assisted 
+        reproductive technologies, such as in vitro fertilisation (IVF), provide additional options for women who do not respond to first-line therapies. 
+        Importantly, once ovulation is restored, pregnancy outcomes are often comparable to those of women without PCOS, though vigilance is required 
+        due to the higher risk of gestational diabetes and hypertensive disorders.
+      </p>
+    </section>
+
+    <section class="callout">
+      <p><strong>Source:</strong> D.C. Dutta’s <em>Textbook of Gynecology</em>, 9th edition (Konar, Jaypee, 2024).</p>
+      <p class="small muted">Educational use only. This page provides an academic overview, not medical advice.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>
